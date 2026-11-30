@@ -54,7 +54,7 @@
         </section>
         <section class="space-y-4">
             <h2 class="text-xl font-bold text-green-800">Inventaire des plantes 🌱</h2>
-            <div class=" grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">aaaaaaaaaaaaaa</div>
+            <div class=" grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">aaaaaaaaaaaaaa</div>
         </section>
         <section class="bg-white rounded-lg shadow p-4">
             <div class="flex justify-between items-center mb-4">
@@ -64,6 +64,59 @@
             <p class="text-gray-500 text-sm ">Aucune alerte pour le moent</p>
         </section>
     </main>
+
+
+    <div class=" hidden fixed inset-0 bg-black/50 flex items-center justify-center">
+    <section class="bg-white rounded-lg p-6 w-full max-w-md">
+        <form action="" class="space-y-3">
+            <h2 id="form-title" class="text-lg font-semibold">Ajouter une plante</h2>
+            <div>
+                <label for="name" class="block text-sm">Nom</label>
+                <input id="name" class="border rounded p-2 w-full">
+                <p class="error text-red-600 text-sm ">eeeeeeeeeeeeeddddddddddddddddddddddd</p>
+            </div>
+            <div>
+                <label for="scientific" class="block text-sm">Nom scientifique</label>
+                 <input id="scientific" class="border rounded p-2 w-full">
+            </div>
+            <div>
+                <label for="category" class="block text-sm">Catégorie</label>
+                <select id="category" class="border rounded p-2 w-full">
+                    <option value="">-- Choisir --</option>
+                    <option>Plante d'intérieur</option>
+                    <option>Aromatique</option>
+                    <option>Arbre fruitier</option>
+                    <option>Succulente</option>
+                </select>
+                <p class="error text-red-600 text-sm" data-for="category"></p>
+            </div>
+            <div class="grid grid-cols-2 gap-2">
+                <div>
+                    <label for="quantity" class="block text-sm">Quantité</label>
+                    <input id="quantity" class="border rounded p-2 w-full">
+                    <p class="error text-red-600 text-sm" data-for="quantity"></p>
+                </div>
+                <div>
+                    <label for="price" class="block text-sm">Prix (DH)</label>
+                    <input id="price" class="border rounded p-2 w-full">
+                    <p class="error text-red-600 text-sm" data-for="price"></p>
+                </div>
+           </div>
+           <div>
+                <label for="image" class="block text-sm">URL image (optionnel)</label>
+                <input id="image" class="border rounded p-2 w-full">
+                <p class="error text-red-600 text-sm" data-for="image"></p>
+            </div>
+            <div class="flex justify-end gap-2 pt-2">
+                <button type="button" id="btn-cancel" class="px-4 py-2 rounded border">Annuler</button>
+                <button type="submit" class="bg-green-600 text-white px-4 py-2 rounded">Enregistrer</button>
+            </div>
+        </form>
+    </section>
+    </div>
+
+
+
     <footer class="bg-green-800 text-white mt-10">
         <div class="max-w-6xl mx-auto px-4 py-5 text-center">
             <p>FloraDesk - Gestion de pépinière 2026 ©</p>
