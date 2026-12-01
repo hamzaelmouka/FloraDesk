@@ -6,3 +6,12 @@ export async function getPlants(params) {
     const data=await res.json();
     return data.plants;
 }
+export async function getMeteo(latitude ,longitude) {
+    const API=htt
+    const res=await fetch(API);
+    if(res.ok){
+        throw new error("impossible de charger lz meteo");
+    }
+    const dennes=await res.json();
+    return dennes;
+}
