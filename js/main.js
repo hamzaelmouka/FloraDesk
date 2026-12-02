@@ -1,4 +1,6 @@
 import { getPlants } from "./api.js";
+import { Rocherch ,tri} from "./filters.js";
+import { fCategorey } from "./filters.js";
 
 const modal=document.getElementById('modale');
 const name=document.getElementById('name');
@@ -18,12 +20,12 @@ function afichage(list){
        <img src="${element.image}" alt="${element.name}" class="w-full h-40 object-cover">
       <div class="p-4 space-y-1">
         <div class="flex justify-between items-center">
-          <h3 class="font-bold">${element.name}</h3>
-          <span class="bg-red-100 text-red-600 text-xs px-2 py-1 rounded-full">Stock critique</span>
+          <h3 class="name font-bold">${element.name}</h3>
+          ${element.quantity<=5 ? `<span class="bg-red-100 text-red-600 text-xs px-2 py-1 rounded-full">Stock critique</span>` :" "}
         </div>
 
         <p class="text-sm italic text-gray-500">${element.scientificName}</p>
-        <p class="text-sm">${element.category} · ${element.exposition}</p>
+        <p  class="cate text-sm">${element.category} · ${element.exposition}</p>
         <p class="text-sm">Arrosage : ${element.watering}</p>
 
         <div class="flex justify-between font-semibold pt-2">
@@ -45,6 +47,9 @@ async function demarage() {
         plantes=await getPlants();
         console.log(plantes);
         afichage(plantes);
+        tri(plantes,afichage);
+        Rocherch();
+        fCategorey();
     }catch(err){
         console.log(err.message);
     }
