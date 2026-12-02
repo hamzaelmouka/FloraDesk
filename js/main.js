@@ -1,7 +1,14 @@
 import { getPlants } from "./api.js";
 
+const modal=document.getElementById('modale');
+const name=document.getElementById('name');
+const scientific=document.getElementById('scientific');
+const category=document.getElementById('category');
+const quantity=document.getElementById('quantity');
+const price=document.getElementById('price');
+const image=document.getElementById('image');
 let plantes=[];
-
+let valide="";
 function afichage(list){
     const cart=document.getElementById('cart');
     cart.innerHTML="";
@@ -25,7 +32,7 @@ function afichage(list){
         </div>
 
         <div class="flex gap-2 pt-2">
-          <button data-id="${element.id}" class="flex-1 border rounded p-1">Modifier</button>
+          <button data-id="${element.id}" data-action="Modifier" class="flex-1 border rounded p-1">Modifier</button>
           <button data-id="${element.id}" class="flex-1 bg-red-600 text-white rounded p-1">Supprimer</button>
         </div>
       </div>
@@ -43,3 +50,80 @@ async function demarage() {
     }
 }
 demarage();
+
+document.getElementById('Ajouter').addEventListener('click', ()=>{ modal.classList.remove('hidden')});
+modal.addEventListener('click',(e)=>{
+    const btn=e.target.closest('button');
+    if(!btn){return}
+    if(btn.id==="Annuler"){
+    modal.classList.add('hidden');
+    valide="";
+    }else{
+        e.preventDefault();
+        if(valide===""){
+            if(name.value.trim()===""||scientific.value.trim()===""||category.value.trim()===""||quantity.value.trim()<0||price.value.trim()<0||image.value.trim()===""){
+                document.getElementById('error-image').textContent="les donne de ne pas valide"
+                return
+            }
+            const valeurs={
+            name:name.value.trim(),
+            scientificName:scientific.value,
+            category:category.value,
+            quantity:quantity.value,
+            price:price.value,
+            image:image.value,
+            exposition:"Mi-ombre",
+            watering:"Fréquent"
+            }
+            plantes.push(valeurs);
+            console.log(1);
+            afichage(plantes);
+            document.querySelector('form').reset();
+            modal.classList.add('hidden');
+            valide="";
+
+        }else{
+            const plant=plantes.find((u)=>u.id===valide);
+            if(name.value.trim()===""||scientific.value.trim()===""||category.value.trim()===""||quantity.value.trim()<0||price.value.trim()<0||image.value.trim()===""){
+                document.getElementById('error-image').textContent="les donne de ne pas valide";
+                return
+            }
+            plant.name=name.value.trim();
+            plant.scientificName=scientific.value.trim();
+            plant.category=category.value.trim();
+            plant.quantity=quantity.value.trim();
+            plant.price=price.value.trim();
+            plant.image=image.value.trim();
+            afichage(plantes);
+            document.querySelector('form').reset();
+            modal.classList.add('hidden');
+            valide="";
+        }
+    }
+    
+});
+
+document.getElementById('cart').addEventListener('click',(e)=>{
+    const btn = e.target.closest('button');
+    if(!btn)return;
+    const action=btn.dataset.action;
+    const planter=plantes.find(({id})=>id===btn.dataset.id);
+    if(action==='Modifier'){
+        console.log(e.target.dataset.id);
+        modal.classList.remove('hidden');
+        modifier(planter);
+
+    }else{
+        console.log(3);
+    }
+})
+
+function modifier(p){
+    name.value = p.name ;
+    scientific.value=p.scientificName;
+    category.value=p.category
+    quantity.value=p.quantity;
+    price.value=p.price;
+    image.value=p.image;
+    valide=p.id;
+}
