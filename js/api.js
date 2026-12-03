@@ -1,4 +1,4 @@
-export async function getPlants(params) {
+export async function getPlants() {
     const res=await fetch("data/plants.json");
     if(!res.ok){
         throw new error("Impossible de charger les plantes");
