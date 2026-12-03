@@ -108,7 +108,7 @@ modal.addEventListener('click',(e)=>{
         }
     }
     
-});
+});cl
 
 document.getElementById('cart').addEventListener('click',(e)=>{
     const btn = e.target.closest('button');
