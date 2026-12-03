@@ -1,6 +1,6 @@
 import { getPlants } from "./api.js";
-import { Rocherch ,tri} from "./filters.js";
-import { fCategorey } from "./filters.js";
+import { Rocherch ,tri ,fCategorey} from "./filters.js";
+import { afficheeKpis } from "./kpis.js";
 
 const modal=document.getElementById('modale');
 const name=document.getElementById('name');
@@ -47,6 +47,7 @@ async function demarage() {
         plantes=await getPlants();
         console.log(plantes);
         afichage(plantes);
+        afficheeKpis(plantes)
         tri(plantes,afichage);
         Rocherch();
         fCategorey();
@@ -86,6 +87,7 @@ modal.addEventListener('click',(e)=>{
             document.querySelector('form').reset();
             modal.classList.add('hidden');
             valide="";
+            afficheeKpis(plantes);
 
         }else{
             const plant=plantes.find((u)=>u.id===valide);
@@ -106,7 +108,7 @@ modal.addEventListener('click',(e)=>{
         }
     }
     
-});
+});cl
 
 document.getElementById('cart').addEventListener('click',(e)=>{
     const btn = e.target.closest('button');
@@ -117,9 +119,15 @@ document.getElementById('cart').addEventListener('click',(e)=>{
         console.log(e.target.dataset.id);
         modal.classList.remove('hidden');
         modifier(planter);
+        afficheeKpis(plantes);
 
     }else{
         console.log(3);
+        if(confirm("Supprimer cette planter ?")){
+            plantes=plantes.filter((p)=>p!==planter);
+            btn.closest('article').remove();
+            afficheeKpis(plantes);
+        }
     }
 })
 
