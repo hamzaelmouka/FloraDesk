@@ -120,6 +120,10 @@ document.getElementById('cart').addEventListener('click',(e)=>{
 
     }else{
         console.log(3);
+        if(confirm("Supprimer cette planter ?")){
+            plantes=plantes.filter((p)=>p!==planter);
+            btn.closest('article').remove();
+        }
     }
 })
 
