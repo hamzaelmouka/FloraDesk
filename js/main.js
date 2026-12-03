@@ -1,5 +1,5 @@
 import { getPlants } from "./api.js";
-import { Rocherch ,tri ,fCategorey} from "./filters.js";
+import { Rocherch ,tri ,fCategorey,selectCtg} from "./filters.js";
 import { afficheeKpis } from "./kpis.js";
 
 const modal=document.getElementById('modale');
@@ -9,7 +9,8 @@ const category=document.getElementById('category');
 const quantity=document.getElementById('quantity');
 const price=document.getElementById('price');
 const image=document.getElementById('image');
-let plantes=[];
+const exposition=document.getElementById('exposition')
+export let plantes=[];
 let valide="";
 function afichage(list){
     const cart=document.getElementById('cart');
@@ -25,7 +26,7 @@ function afichage(list){
         </div>
 
         <p class="text-sm italic text-gray-500">${element.scientificName}</p>
-        <p  class="cate text-sm">${element.category} · ${element.exposition}</p>
+        <p  class="cate text-sm"><span class="catee">${element.category}</span> · ${element.exposition}</p>
         <p class="text-sm">Arrosage : ${element.watering}</p>
 
         <div class="flex justify-between font-semibold pt-2">
@@ -45,14 +46,15 @@ function afichage(list){
 async function demarage() {
     try{
         plantes=await getPlants();
-        console.log(plantes);
         afichage(plantes);
         afficheeKpis(plantes)
-        tri(plantes,afichage);
+        tri(afichage);
         Rocherch();
         fCategorey();
+        selectCtg();
+        
     }catch(err){
-        console.log(err.message);
+        console.error(err.message);
     }
 }
 demarage();
@@ -64,6 +66,7 @@ modal.addEventListener('click',(e)=>{
     if(btn.id==="Annuler"){
     modal.classList.add('hidden');
     valide="";
+    document.querySelector('form').reset();
     }else{
         e.preventDefault();
         if(valide===""){
@@ -72,22 +75,24 @@ modal.addEventListener('click',(e)=>{
                 return
             }
             const valeurs={
+            id:Date.now(),
             name:name.value.trim(),
             scientificName:scientific.value,
             category:category.value,
-            quantity:quantity.value,
-            price:price.value,
+            quantity:Number(quantity.value),
+            price:Number(price.value),
             image:image.value,
-            exposition:"Mi-ombre",
+            exposition:exposition.value,
             watering:"Fréquent"
             }
             plantes.push(valeurs);
-            console.log(1);
             afichage(plantes);
             document.querySelector('form').reset();
             modal.classList.add('hidden');
             valide="";
             afficheeKpis(plantes);
+            selectCtg();
+            
 
         }else{
             const plant=plantes.find((u)=>u.id===valide);
@@ -98,35 +103,39 @@ modal.addEventListener('click',(e)=>{
             plant.name=name.value.trim();
             plant.scientificName=scientific.value.trim();
             plant.category=category.value.trim();
-            plant.quantity=quantity.value.trim();
-            plant.price=price.value.trim();
+            plant.quantity=Number(quantity.value);
+            plant.price=Number(price.value);
             plant.image=image.value.trim();
+            plant.exposition = exposition.value;
             afichage(plantes);
             document.querySelector('form').reset();
             modal.classList.add('hidden');
             valide="";
+            selectCtg();
+            afficheeKpis(plantes);
         }
     }
     
-});cl
+});
 
 document.getElementById('cart').addEventListener('click',(e)=>{
     const btn = e.target.closest('button');
     if(!btn)return;
     const action=btn.dataset.action;
-    const planter=plantes.find(({id})=>id===btn.dataset.id);
+    const planter=plantes.find(({id})=>String(id)===btn.dataset.id);
     if(action==='Modifier'){
-        console.log(e.target.dataset.id);
         modal.classList.remove('hidden');
         modifier(planter);
         afficheeKpis(plantes);
+        selectCtg();
 
     }else{
-        console.log(3);
         if(confirm("Supprimer cette planter ?")){
             plantes=plantes.filter((p)=>p!==planter);
             btn.closest('article').remove();
             afficheeKpis(plantes);
+            selectCtg();
+            tri(afichage)
         }
     }
 })
@@ -138,5 +147,6 @@ function modifier(p){
     quantity.value=p.quantity;
     price.value=p.price;
     image.value=p.image;
+    exposition.value = p.exposition;
     valide=p.id;
 }
