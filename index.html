@@ -7,18 +7,44 @@
     <title>FloraDesk</title>
     <link rel="stylesheet" href="output.css">
 </head>
+
 <body class="bg-green-50 text-gray-800">
     <header class="bg-green-700 text-white p-4">
         <h1 class="text-3xl font-bold ">🌿 FloraDesk</h1>
     </header>
     <main class="max-w-6xl mx-auto p-4 space-y-6">
-        <section class="bg-white rounded-lg shadow p-4">
+        <section class="bg-white rounded shadow p-4">
             <h2 class="text-lg font-bold mb-3">Météo de la pépinière</h2>
-            <select aria-label="Choisir une ville" class="border rounded p-2">
-                <option value="">Choisir une ville</option>
-                <option value="safi">Safi</option>
-                <option value="Marrakech">Marrakech</option>
-            </select>
+
+            <form id="form-m" class="flex gap-2">
+                <input id="ville" type="text" placeholder="Ex : Safi" aria-label="Ville"
+                    class="border rounded p-2 flex-1">
+                <button class="bg-green-700 text-white rounded p-2">Chercher</button>
+            </form>
+
+            <p id="meteo-ch" class="hidden mt-3 text-gray-500">Chargement...</p>
+            <p id="meteo-err" class="hidden mt-3 text-red-600">erour </p>
+
+            <div id="meteo-res" class="hidden mt-4">
+                <p id="meteo-n" class="font-bold mb-2">nom ville</p>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                    <div class="bg-white rounded shadow p-4">
+                        <p class="text-gray-500">Température</p>
+                        <p id="meteo-t" class="text-2xl font-bold">22 c°</p>
+                    </div>
+                    <div class="bg-white rounded shadow p-4">
+                        <p class="text-gray-500">Vent</p>
+                        <p id="meteo-v" class="text-2xl font-bold"></p>
+                    </div>
+                    <div class="bg-white rounded shadow p-4">
+                        <p class="text-gray-500">Précipitations</p>
+                        <p id="meteo-p" class="text-2xl font-bold"></p>
+                    </div>
+                </div>
+
+                <p id="result" class="mt-4 bg-green-50 rounded p-3 text-sm"></p>
+            </div>
         </section>
         <section class="grid grid-cols-1 md:grid-cols-3 gap-4">
             <div class="bg-white rounded shadow p-4">
@@ -77,13 +103,15 @@
                     <p class="errorn text-red-600 text-sm "></p>
                 </div>
                 <div>
-                    <label for="scientific" class="block text-sm">Nom scientifique <span class="text-red-700">**</span></label>
+                    <label for="scientific" class="block text-sm">Nom scientifique <span
+                            class="text-red-700">**</span></label>
                     <input id="scientific" class="border rounded p-2 w-full">
                     <p class="errornn text-red-600 text-sm "></p>
                 </div>
                 <div class="grid grid-cols-2 gap-2">
                     <div>
-                        <label for="category" class="block text-sm">Catégorie <span class="text-red-700">**</span></label>
+                        <label for="category" class="block text-sm">Catégorie <span
+                                class="text-red-700">**</span></label>
                         <select id="category" class="border rounded p-2 w-full">
                             <option value="">-- Choisir --</option>
                             <option value="Plante d'intérieur">Plante d'intérieur</option>
@@ -94,7 +122,8 @@
                         <p class="errorc text-red-600 text-sm" data-for="category"></p>
                     </div>
                     <div>
-                        <label for="exposition" class="block text-sm">Exposition <span class="text-red-700">**</span></label>
+                        <label for="exposition" class="block text-sm">Exposition <span
+                                class="text-red-700">**</span></label>
                         <select id="exposition" class="border rounded p-2 w-full">
                             <option value="">-- Choisir --</option>
                             <option value="Mi-ombre">Mi-ombre</option>
@@ -107,7 +136,8 @@
                 </div>
                 <div class="grid grid-cols-2 gap-2">
                     <div>
-                        <label for="quantity" class="block text-sm">Quantité <span class="text-red-700">**</span></label>
+                        <label for="quantity" class="block text-sm">Quantité <span
+                                class="text-red-700">**</span></label>
                         <input id="quantity" min="0" type="number" class="border rounded p-2 w-full">
                         <p class="errorq text-red-600 text-sm" data-for="quantity"></p>
                     </div>
@@ -120,7 +150,7 @@
                 <div>
                     <label for="image" class="block text-sm">URL image (optionnel)</label>
                     <input id="image" class="border rounded p-2 w-full">
-                    <p  class="errori text-red-600 text-sm" data-for="image"></p>
+                    <p class="errori text-red-600 text-sm" data-for="image"></p>
                 </div>
                 <div class="flex justify-end gap-2 pt-2">
                     <button id="Annuler" type="button" class="px-4 py-2 rounded border">Annuler</button>
