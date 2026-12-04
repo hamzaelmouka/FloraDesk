@@ -45,3 +45,5 @@ Ouvrir ensuite `index.html` avec l'extension **Live Server** de VS Code
  
 - Branches : `main`, `develop`, `feature/*`
 - Commits conventionnels (`feat:`, `fix:`, `style:`, `docs:`, `chore:`)
+## Captures d'écran
+![image](screen/Capture.png)
