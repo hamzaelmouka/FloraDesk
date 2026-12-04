@@ -72,17 +72,18 @@
             <form action="" class="space-y-3">
                 <h2 id="form-title" class="text-lg font-semibold">Ajouter une plante</h2>
                 <div>
-                    <label for="name" class="block text-sm">Nom</label>
+                    <label for="name" class="block text-sm">Nom <span class="text-red-700">**</span></label>
                     <input id="name" class="border rounded p-2 w-full">
-                    <p class="error text-red-600 text-sm "></p>
+                    <p class="errorn text-red-600 text-sm "></p>
                 </div>
                 <div>
-                    <label for="scientific" class="block text-sm">Nom scientifique</label>
+                    <label for="scientific" class="block text-sm">Nom scientifique <span class="text-red-700">**</span></label>
                     <input id="scientific" class="border rounded p-2 w-full">
+                    <p class="errornn text-red-600 text-sm "></p>
                 </div>
                 <div class="grid grid-cols-2 gap-2">
                     <div>
-                        <label for="category" class="block text-sm">Catégorie</label>
+                        <label for="category" class="block text-sm">Catégorie <span class="text-red-700">**</span></label>
                         <select id="category" class="border rounded p-2 w-full">
                             <option value="">-- Choisir --</option>
                             <option value="Plante d'intérieur">Plante d'intérieur</option>
@@ -90,10 +91,10 @@
                             <option value="Arbre fruitier">Arbre fruitier</option>
                             <option value="Succulente">Succulente</option>
                         </select>
-                        <p class="error text-red-600 text-sm" data-for="category"></p>
+                        <p class="errorc text-red-600 text-sm" data-for="category"></p>
                     </div>
                     <div>
-                        <label for="exposition" class="block text-sm">Exposition</label>
+                        <label for="exposition" class="block text-sm">Exposition <span class="text-red-700">**</span></label>
                         <select id="exposition" class="border rounded p-2 w-full">
                             <option value="">-- Choisir --</option>
                             <option value="Mi-ombre">Mi-ombre</option>
@@ -101,25 +102,25 @@
                             <option value="Lumière indirecte">Lumière indirecte</option>
                             <option value="Ombre">Ombre</option>
                         </select>
-                        <p class="error text-red-600 text-sm" data-for="category"></p>
+                        <p class="errore text-red-600 text-sm" data-for="category"></p>
                     </div>
                 </div>
                 <div class="grid grid-cols-2 gap-2">
                     <div>
-                        <label for="quantity" class="block text-sm">Quantité</label>
-                        <input id="quantity" type="number" class="border rounded p-2 w-full">
-                        <p class="error text-red-600 text-sm" data-for="quantity"></p>
+                        <label for="quantity" class="block text-sm">Quantité <span class="text-red-700">**</span></label>
+                        <input id="quantity" min="0" type="number" class="border rounded p-2 w-full">
+                        <p class="errorq text-red-600 text-sm" data-for="quantity"></p>
                     </div>
                     <div>
-                        <label for="price" class="block text-sm">Prix (DH)</label>
-                        <input id="price" type="number" class="border rounded p-2 w-full">
-                        <p class="error text-red-600 text-sm" data-for="price"></p>
+                        <label for="price" class="block text-sm">Prix (DH) <span class="text-red-700">**</span></label>
+                        <input id="price" min="0" type="number" class="border rounded p-2 w-full">
+                        <p class="errorp text-red-600 text-sm" data-for="price"></p>
                     </div>
                 </div>
                 <div>
                     <label for="image" class="block text-sm">URL image (optionnel)</label>
                     <input id="image" class="border rounded p-2 w-full">
-                    <p id="error-image" class="error text-red-600 text-sm" data-for="image"></p>
+                    <p  class="errori text-red-600 text-sm" data-for="image"></p>
                 </div>
                 <div class="flex justify-end gap-2 pt-2">
                     <button id="Annuler" type="button" class="px-4 py-2 rounded border">Annuler</button>
