@@ -202,7 +202,7 @@ document.getElementById('form-m').addEventListener("submit", (e) => {
     if (ville) afficheM(ville);
 })
 const derniereV = getville();
-if (derniereVille) {
+if (derniereV) {
     document.getElementById("ville").value = derniereV;
-    afficheM(derniereVille);  
+    afficheM(derniereV);  
 }
