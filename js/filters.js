@@ -30,7 +30,6 @@ export function fCategorey() {
 }
 
 export function tri(afichage) {
-    document.getElementById('trii').addEventListener("change", () => {
         let resultat = [...plantes];
         const put = document.getElementById('trii').value.trim().toLowerCase();
         if (put === "") resultat = plantes;
@@ -43,7 +42,6 @@ export function tri(afichage) {
         afichage(resultat);
         cate();
         roche();
-    })
 }
 
 export function selectCtg() {
