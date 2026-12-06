@@ -26,12 +26,12 @@
             <p id="meteo-err" class="hidden mt-3 text-red-600">erour </p>
 
             <div id="meteo-res" class="hidden mt-4">
-                <p id="meteo-n" class="font-bold mb-2">nom ville</p>
+                <p id="meteo-n" class="font-bold mb-2">Nom de la ville</p>
 
                 <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
                     <div class="bg-white rounded shadow p-4">
                         <p class="text-gray-500">Température</p>
-                        <p id="meteo-t" class="text-2xl font-bold">22 c°</p>
+                        <p id="meteo-t" class="text-2xl font-bold">22 °C</p>
                     </div>
                     <div class="bg-white rounded shadow p-4">
                         <p class="text-gray-500">Vent</p>
@@ -65,7 +65,7 @@
             <span id="nombre-cretique" class="bg-red-100 text-red-600 text-sm px-3 py-1 rounded-full">0</span>
         </section>
         <section class=" flex flex-col md:flex-row gap-3">
-            <input id="search" type="search" aria-label="" placeholder="Rochercher une plante ..."
+            <input id="search" type="search" aria-label="Rechercher une plante" placeholder="Rochercher une plante ..."
                 class="border rounded p-2 flex-1">
 
             <select aria-label="Filtrer par categorie" name="" id="Fcatego" class="border rounded p-2">
@@ -94,8 +94,8 @@
     </main>
     <div id="modale" class=" hidden fixed inset-0 bg-black/50 flex items-center justify-center">
         <section class="bg-white rounded-lg p-6 w-full max-w-md">
-            <form action="" class="space-y-3">
-                <h2 id="form-title" class="text-lg font-semibold ">Ajouter une plante</h2>
+            <form action="" class="formm space-y-3">
+                <h2 id="title" class="text-lg font-semibold "></h2>
                 <div>
                     <label for="name" class="block text-sm">Nom <span class="text-red-700">**</span></label>
                     <input id="name" class="border rounded p-2 w-full">
