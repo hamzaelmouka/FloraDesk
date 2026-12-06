@@ -14,7 +14,7 @@ const price = document.getElementById('price');
 const image = document.getElementById('image');
 const exposition = document.getElementById('exposition')
 export let plantes = [];
-let valide = "";
+export let valide = "";
 
 async function demarage() {
     try {
@@ -22,7 +22,6 @@ async function demarage() {
         if (!plantes) {
             plantes = await getPlants();
         }
-        afichage(plantes);
         afficheeKpis(plantes)
         tri(afichage);
         Rocherch();
@@ -36,14 +35,24 @@ async function demarage() {
 }
 demarage();
 
-document.getElementById('Ajouter').addEventListener('click', () => { modal.classList.remove('hidden') });
+document.getElementById('Ajouter').addEventListener('click', () => { 
+    modal.classList.remove('hidden') 
+    document.getElementById('title').textContent="Ajouter une plante";
+});
 modal.addEventListener('click', (e) => {
     const btn = e.target.closest('button');
     if (!btn) { return }
     if (btn.id === "Annuler") {
         modal.classList.add('hidden');
         valide = "";
-        document.querySelector('form').reset();
+        document.querySelector('.formm').reset();
+        document.querySelector('.errore').textContent="";
+        document.querySelector('.errorn').textContent="";
+        document.querySelector('.errornn').textContent="";
+        document.querySelector('.errorc').textContent="";
+        document.querySelector('.errorq').textContent="";
+        document.querySelector('.errorp').textContent="";
+        document.querySelector('.errori').textContent="";
     } else {
         e.preventDefault();
         if (valide === "") {
@@ -60,8 +69,8 @@ modal.addEventListener('click', (e) => {
                     watering: "Fréquent"
                 }
                 plantes.push(valeurs);
-                afichage(plantes);
-                document.querySelector('form').reset();
+                tri(afichage);
+                document.querySelector('.formm').reset();
                 modal.classList.add('hidden');
                 valide = "";
                 afficheeKpis(plantes);
@@ -78,12 +87,13 @@ modal.addEventListener('click', (e) => {
                 plant.price = Number(price.value);
                 plant.image = image.value.trim();
                 plant.exposition = exposition.value;
-                afichage(plantes);
-                document.querySelector('form').reset();
+                tri(afichage);
+                document.querySelector('.formm').reset();
                 modal.classList.add('hidden');
                 valide = "";
                 selectCtg();
                 afficheeKpis(plantes);
+
             }
         }
     }
@@ -97,10 +107,8 @@ document.getElementById('cart').addEventListener('click', (e) => {
     const planter = plantes.find(({ id }) => String(id) === btn.dataset.id);
     if (action === 'Modifier') {
         modal.classList.remove('hidden');
+        document.getElementById('title').textContent="Modifier le plante";
         modifier(planter);
-        afficheeKpis(plantes);
-        selectCtg();
-        validation();
 
     } else {
         if (confirm("Supprimer cette planter ?")) {
@@ -108,7 +116,6 @@ document.getElementById('cart').addEventListener('click', (e) => {
             btn.closest('article').remove();
             afficheeKpis(plantes);
             selectCtg();
-            tri(afichage)
         }
     }
     saveData(plantes);
@@ -125,6 +132,9 @@ function modifier(p) {
     valide = p.id;
 }
 
+document.getElementById('trii').addEventListener("change", () => {
+    tri(afichage);
+});
 
 
 document.getElementById('form-m').addEventListener("submit", (e) => {
