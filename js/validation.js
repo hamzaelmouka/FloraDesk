@@ -1,3 +1,5 @@
+import { plantes } from "./main.js";
+
 const name = document.getElementById('name');
 const scientific = document.getElementById('scientific');
 const category = document.getElementById('category');
@@ -16,6 +18,7 @@ const regexNom = /^[A-Za-zÀ-ÿ '\-]{3,30}$/;
 const regexPrix = /^\d+(\.\d{1,2})?$/;
 const quantityRegex = /^\d+$/;
 const imageregex=/^https:\/\//
+import { valide } from "./main.js";
 
 export function validation() {
     if (nomvalide(errorn,name)&&nomvalide(errornn,scientific)&&cgyeptn(errorc,category)&&cgyeptn(errore,exposition)&&pricevalide()&&qnttvalide()&&imagee()){
@@ -28,7 +31,7 @@ function pricevalide() {
         errorp.textContent = "";
         return true;
     } else {
-        errorp.textContent = " entre un nembre positive .";
+        errorp.textContent = " Entrez un nombre positif..";
         return false;
     }
 }
@@ -37,7 +40,7 @@ function qnttvalide() {
         errorq.textContent = "";
         return true;
     } else {
-        errorq.textContent = " entre un nembre positive .";
+        errorq.textContent = " Entrez un nombre positif.";
         return false;
     }
 }
@@ -46,16 +49,24 @@ function cgyeptn(x,a){
      x.textContent = "";
         return true;
     } else {
-        x.textContent = " choiaser une option";
+        x.textContent = " Choisissez une option.";
         return false;
     }
 }
 function nomvalide(x, a) {
-    if (regexNom.test(a.value.trim())) {
+    let nom=false;
+    if(valide===""){
+     nom=plantes.some((p)=>p.name.toLowerCase().trim()===a.value.toLowerCase().trim());
+    }
+    if (regexNom.test(a.value.trim())&&!nom) {
         x.textContent = "";
         return true;
     } else {
-        x.textContent = " entre un nom entre 3 et 30 caracter .";
+        if(nom){
+            x.textContent = " Ce nom existe déjà. Entrez un autre nom .";
+        return false;
+        }
+        x.textContent = " Entrez un nom entre 3 et 30 caractères.";
         return false;
     }
 }
@@ -64,7 +75,7 @@ function imagee(){
         errori.textContent = "";
         return true;
     } else {
-        errori.textContent = "le lien de image ne pas valide .";
+        errori.textContent = "Le lien de l'image n'est pas valide.";
         return false;
     }
 }
