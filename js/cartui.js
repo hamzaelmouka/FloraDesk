@@ -19,7 +19,6 @@ export function afichage(list) {
           <span>${element.quantity} unités</span>
           <span>${element.price} DH</span>
         </div>
-
         <div class="flex gap-2 pt-2">
           <button data-id="${element.id}" data-action="Modifier" class="flex-1 border rounded p-1">Modifier</button>
           <button data-id="${element.id}" class="flex-1 bg-red-600 text-white rounded p-1">Supprimer</button>
