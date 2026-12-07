@@ -9,7 +9,7 @@
 </head>
 
 <body class="bg-green-50 text-gray-800 ">
-    <header class="bg-green-700 text-white p-4 w-full fixed ">
+    <header class="bg-green-700 text-white p-4 w-full fixed z-90 ">
         <h1 class="text-3xl font-bold  ">🌿 FloraDesk</h1>
     </header>
     <main class="max-w-6xl mx-auto p-4 space-y-6 pt-22 ">
@@ -64,7 +64,7 @@
             <h2 class="text-lg font-bold text-green-800">Alertes de stock ⚠️</h2>
             <span id="nombre-cretique" class="bg-red-100 text-red-600 text-sm px-3 py-1 rounded-full">0</span>
         </section>
-        <section class=" flex flex-col md:flex-row gap-3">
+        <section class=" flex flex-col md:flex-row gap-3 sticky top-17 bg-green-50 p-3 ">
             <input id="search" type="search" aria-label="Rechercher une plante" placeholder="Rochercher une plante ..."
                 class="border rounded p-2 flex-1">
 
@@ -81,12 +81,12 @@
                 <option value="qty-qd">Quantité décroissante</option>
             </select>
 
+                
+                <button id="Ajouter" class="bg-green-700 text-white rounded p-2 sticky  top-22 ">+ Ajouter</button>
         </section>
-        <div class="flex justify-between sticky top-22 ">
-            <h2 class="text-xl font-bold text-green-800">Inventaire des plantes 🌱</h2>
-            <button id="Ajouter" class="bg-green-700 text-white rounded p-2 sticky  top-22 ">+ Ajouter</button>
-        </div>
+
         <section class="space-y-4">
+            <h2 class="text-xl font-bold text-green-800">Inventaire des plantes 🌱</h2>
             <div id="cart" class=" grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
             </div>
         </section>
