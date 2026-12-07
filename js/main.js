@@ -3,7 +3,6 @@ import { Rocherch, tri, fCategorey, selectCtg } from "./filters.js";
 import { afficheeKpis } from "./kpis.js";
 import { validation } from "./validation.js";
 import { saveData, getData } from "./storage.js";
-import { afichage } from "./cartui.js";
 import { afficheM } from "./meteoui.js";
 const modal = document.getElementById('modale');
 const name = document.getElementById('name');
@@ -23,7 +22,7 @@ async function demarage() {
             plantes = await getPlants();
         }
         afficheeKpis(plantes)
-        tri(afichage);
+        tri();
         Rocherch();
         fCategorey();
         selectCtg();
@@ -35,9 +34,9 @@ async function demarage() {
 }
 demarage();
 
-document.getElementById('Ajouter').addEventListener('click', () => { 
-    modal.classList.remove('hidden') 
-    document.getElementById('title').textContent="Ajouter une plante";
+document.getElementById('Ajouter').addEventListener('click', () => {
+    modal.classList.remove('hidden')
+    document.getElementById('title').textContent = "Ajouter une plante";
 });
 modal.addEventListener('click', (e) => {
     const btn = e.target.closest('button');
@@ -46,13 +45,13 @@ modal.addEventListener('click', (e) => {
         modal.classList.add('hidden');
         valide = "";
         document.querySelector('.formm').reset();
-        document.querySelector('.errore').textContent="";
-        document.querySelector('.errorn').textContent="";
-        document.querySelector('.errornn').textContent="";
-        document.querySelector('.errorc').textContent="";
-        document.querySelector('.errorq').textContent="";
-        document.querySelector('.errorp').textContent="";
-        document.querySelector('.errori').textContent="";
+        document.querySelector('.errore').textContent = "";
+        document.querySelector('.errorn').textContent = "";
+        document.querySelector('.errornn').textContent = "";
+        document.querySelector('.errorc').textContent = "";
+        document.querySelector('.errorq').textContent = "";
+        document.querySelector('.errorp').textContent = "";
+        document.querySelector('.errori').textContent = "";
     } else {
         e.preventDefault();
         if (valide === "") {
@@ -69,7 +68,7 @@ modal.addEventListener('click', (e) => {
                     watering: "Fréquent"
                 }
                 plantes.push(valeurs);
-                tri(afichage);
+                tri();
                 document.querySelector('.formm').reset();
                 modal.classList.add('hidden');
                 valide = "";
@@ -87,19 +86,18 @@ modal.addEventListener('click', (e) => {
                 plant.price = Number(price.value);
                 plant.image = image.value.trim();
                 plant.exposition = exposition.value;
-                tri(afichage);
+                tri();
                 document.querySelector('.formm').reset();
                 modal.classList.add('hidden');
                 valide = "";
-                selectCtg();
                 afficheeKpis(plantes);
+                selectCtg();
 
             }
         }
     }
     saveData(plantes);
 });
-
 document.getElementById('cart').addEventListener('click', (e) => {
     const btn = e.target.closest('button');
     if (!btn) return;
@@ -107,13 +105,13 @@ document.getElementById('cart').addEventListener('click', (e) => {
     const planter = plantes.find(({ id }) => String(id) === btn.dataset.id);
     if (action === 'Modifier') {
         modal.classList.remove('hidden');
-        document.getElementById('title').textContent="Modifier le plante";
+        document.getElementById('title').textContent = "Modifier la plante";
         modifier(planter);
 
     } else {
-        if (confirm("Supprimer cette planter ?")) {
+        if (confirm("Supprimer cette plante ?")) {
             plantes = plantes.filter((p) => p !== planter);
-            btn.closest('article').remove();
+            tri();
             afficheeKpis(plantes);
             selectCtg();
         }
@@ -133,7 +131,7 @@ function modifier(p) {
 }
 
 document.getElementById('trii').addEventListener("change", () => {
-    tri(afichage);
+    tri();
 });
 
 
