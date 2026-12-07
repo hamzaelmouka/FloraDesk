@@ -1,13 +1,9 @@
-
+import { afichage } from "./cartui.js";
 import { plantes } from "./main.js";
+let copie=[];
 function roche() {
     const put = document.getElementById('search').value.trim().toLowerCase();
-    const carts = document.querySelectorAll("article");
-    carts.forEach((cart) => {
-        const namee = cart.querySelector(".name");
-        const text = namee.textContent.toLowerCase();
-        cart.classList.toggle("hidden", !text.includes(put));
-    })
+    afichage([...copie].filter(plante=>plante.name.toLowerCase().includes(put)));
 }
 export function Rocherch() {
     document.getElementById('search').addEventListener("input", () => {
@@ -16,48 +12,42 @@ export function Rocherch() {
 }
 function cate() {
     const put = document.getElementById('Fcatego').value.trim().toLowerCase();
-    const carts = document.querySelectorAll("article");
-    carts.forEach((cart) => {
-        const namee = cart.querySelector(".cate");
-        const text = namee.textContent.toLowerCase();
-        cart.classList.toggle("!hidden", !text.includes(put));
-    })
+    if(put){
+    copie=[...plantes].filter(plante=>plante.category.toLowerCase()===put);
+    }else{
+        copie=[...plantes];
+    }
 }
 export function fCategorey() {
     document.getElementById('Fcatego').addEventListener("change", () => {
-        cate();
+        tri();
     })
 }
 
-export function tri(afichage) {
-        let resultat = [...plantes];
+
+export function tri() {
+    cate();
         const put = document.getElementById('trii').value.trim().toLowerCase();
-        if (put === "") resultat = plantes;
-        if (put === "name-az") { resultat.sort((a, b) => a.name.localeCompare(b.name)); }
-        if (put === "name-za") resultat.sort((a, b) => b.name.localeCompare(a.name));
-        if (put === "price-pc") resultat.sort((a, b) => a.price - b.price);
-        if (put === "price-pd") resultat.sort((a, b) => b.price - a.price);
-        if (put === "qty-qc") resultat.sort((a, b) => a.quantity - b.quantity);
-        if (put === "qty-qd") resultat.sort((a, b) => b.quantity - a.quantity);
-        afichage(resultat);
-        cate();
+        if (put === "name-az") { copie.sort((a, b) => a.name.localeCompare(b.name)); }
+        if (put === "name-za") copie.sort((a, b) => b.name.localeCompare(a.name));
+        if (put === "price-pc") copie.sort((a, b) => a.price - b.price);
+        if (put === "price-pd") copie.sort((a, b) => b.price - a.price);
+        if (put === "qty-qc") copie.sort((a, b) => a.quantity - b.quantity);
+        if (put === "qty-qd") copie.sort((a, b) => b.quantity - a.quantity);
         roche();
 }
-
 export function selectCtg() {
     const select = document.getElementById('Fcatego');
     const choix = select.value;
     select.innerHTML = "";
     select.innerHTML = `<option value="">Toutes les catégories</option>`
     const dega = [];
-    const list = document.querySelectorAll('.catee');
-    list.forEach(element => {
-        if (!dega.includes(element.textContent.trim())) {
-            select.innerHTML += `<option value="${element.textContent.trim()}">${element.textContent.trim()}</option>`
-            dega.push(element.textContent.trim());
+    plantes.forEach(element => {
+        if (!dega.includes(element.category.trim())){
+            select.innerHTML += `<option value="${element.category.trim()}">${element.category.trim()}</option>`
+            dega.push(element.category.trim());
         }
     });
     select.value = dega.includes(choix) ? choix : "";
-    cate();
-    roche();
+    tri();
 }
