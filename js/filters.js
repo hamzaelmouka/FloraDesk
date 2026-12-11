@@ -11,16 +11,21 @@ export function Rocherch() {
     })
 }
 function cate() {
+    let nombre=0;
     const put = document.getElementById('Fcatego').value.trim().toLowerCase();
     if(put){
     copie=[...plantes].filter(plante=>plante.category.toLowerCase()===put);
+    nombre=copie.length;
     }else{
         copie=[...plantes];
+     nombre=copie.length;
     }
+    document.getElementById('nombrCate').textContent+=nombre;
 }
 export function fCategorey() {
     document.getElementById('Fcatego').addEventListener("change", () => {
         tri();
+        
     })
 }
 
@@ -36,6 +41,7 @@ export function tri() {
         if (put === "qty-qd") copie.sort((a, b) => b.quantity - a.quantity);
         roche();
 }
+
 export function selectCtg() {
     const select = document.getElementById('Fcatego');
     const choix = select.value;
@@ -50,4 +56,5 @@ export function selectCtg() {
     });
     select.value = dega.includes(choix) ? choix : "";
     tri();
+
 }
