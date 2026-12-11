@@ -20,7 +20,7 @@ function cate() {
         copie=[...plantes];
      nombre=copie.length;
     }
-    document.getElementById('nombrCate').textContent+=nombre;
+    // document.getElementById('nombrCate').textContent+=nombre;
 }
 export function fCategorey() {
     document.getElementById('Fcatego').addEventListener("change", () => {
