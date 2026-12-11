@@ -140,3 +140,17 @@ document.getElementById('form-m').addEventListener("submit", (e) => {
     const ville = document.getElementById("ville").value.trim();
     if (ville) afficheM(ville);
 })
+
+function categotyy(p){
+    let object={};
+    p.forEach(element => {
+        if(object[element.category]){
+            object[element.category]++;
+        }else{
+            object[element.category]=1;
+        }
+    });
+    console.log(object);
+    return object;
+}
+categotyy(plantes);
